@@ -19,30 +19,37 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </p>
 
         <p>
-          The <a
+          The{' '}
+          <a
             href="https://github.com/furystack/boilerplate"
             target="_blank"
-            rel="noopener noreferrer">Boilerplate repository</a
+            rel="noopener noreferrer"
           >
+            Boilerplate repository
+          </a>
           is a GitHub template you can use to create your own repo in seconds. It is a
           <a
             href="https://yarnpkg.com/features/workspaces"
             target="_blank"
-            rel="noopener noreferrer">Yarn workspaces</a
+            rel="noopener noreferrer"
           >
-          monorepo with three packages: <strong>common</strong>, <strong>service</strong>, and <strong
-            >frontend</strong
-          >.
+            Yarn workspaces
+          </a>
+          monorepo with three packages: <strong>common</strong>, <strong>service</strong>, and{' '}
+          <strong>frontend</strong>.
         </p>
 
         <h2>Quick start</h2>
         <ol>
           <li>
-            Open the <a
+            Open the{' '}
+            <a
               href="https://github.com/furystack/boilerplate"
               target="_blank"
-              rel="noopener noreferrer">boilerplate repo</a
+              rel="noopener noreferrer"
             >
+              boilerplate repo
+            </a>
             and click <strong>Use this template</strong> to create your own repository.
           </li>
           <li>
@@ -61,9 +68,11 @@ yarn install</code></pre>
 yarn start:frontend</code></pre>
           </li>
           <li>
-            Open <a href="http://localhost:8080/" target="_blank" rel="noopener noreferrer"
-              >http://localhost:8080/</a
-            > in your browser.
+            Open{' '}
+            <a href="http://localhost:8080/" target="_blank" rel="noopener noreferrer">
+              http://localhost:8080/
+            </a>{' '}
+            in your browser.
           </li>
         </ol>
 
@@ -71,9 +80,9 @@ yarn start:frontend</code></pre>
 
         <h2>Project structure</h2>
         <p>
-          The monorepo is managed with <strong>Yarn 4</strong> workspaces. Every package uses ESM (<code
-            >"type": "module"</code
-          >) and TypeScript with project references (<code>tsc&nbsp;-b</code>).
+          The monorepo is managed with <strong>Yarn 4</strong> workspaces. Every package uses ESM (
+          <code>"type": "module"</code>) and TypeScript with project references (
+          <code>tsc&nbsp;-b</code>).
         </p>
 
         <h3>common</h3>
@@ -108,29 +117,34 @@ export interface BoilerplateApi extends RestApi &#123;
         <p>The Node.js backend, built entirely on FuryStack packages:</p>
         <ul>
           <li>
-            <code>@furystack/core</code> &mdash; <code>InMemoryStore</code> + <code
-              >defineStore</code
-            > to declare physical store tokens
+            <code>@furystack/core</code> &mdash; <code>InMemoryStore</code> +{' '}
+            <code>defineStore</code> to declare physical store tokens
           </li>
           <li>
             <code>@furystack/inject</code> &mdash; functional DI via <code>defineService</code>,
             <code>createInjector</code>, and disposable scopes
           </li>
           <li>
-            <code>@furystack/repository</code> &mdash; <code>defineDataSet</code> for authorization hooks,
-            modifiers, and change events
+            <code>@furystack/repository</code> &mdash; <code>defineDataSet</code> for authorization
+            hooks, modifiers, and change events
           </li>
           <li>
-            <code>@furystack/rest-service</code> &mdash; <code>useRestService</code> to spin up an HTTP
-            server from the API type
+            <code>@furystack/rest-service</code> &mdash; <code>useRestService</code> to spin up an
+            HTTP server from the API type
           </li>
-          <li><code>@furystack/auth-jwt</code> &mdash; JWT login / logout / refresh</li>
-          <li><code>@furystack/security</code> &mdash; password hashing and policies</li>
           <li>
-            <code>@furystack/filesystem-store</code> &mdash; <code>defineFileSystemStore</code> to persist
-            entities to JSON files
+            <code>@furystack/auth-jwt</code> &mdash; JWT login / logout / refresh
           </li>
-          <li><code>@furystack/logging</code> &mdash; structured logging</li>
+          <li>
+            <code>@furystack/security</code> &mdash; password hashing and policies
+          </li>
+          <li>
+            <code>@furystack/filesystem-store</code> &mdash; <code>defineFileSystemStore</code> to
+            persist entities to JSON files
+          </li>
+          <li>
+            <code>@furystack/logging</code> &mdash; structured logging
+          </li>
         </ul>
         <p>
           For details on each of these APIs, see the deep-dive guides linked from the
@@ -156,16 +170,27 @@ setupRestApi(injector).catch((err) =&gt; &#123;
           <a
             href="https://github.com/furystack/furystack/tree/develop/packages/shades"
             target="_blank"
-            rel="noopener noreferrer">Shades</a
-          >, FuryStack&rsquo;s own JSX-based UI library. It is bundled with
-          <a href="https://vite.dev" target="_blank" rel="noopener noreferrer">Vite</a>
+            rel="noopener noreferrer"
+          >
+            Shades
+          </a>
+          , FuryStack&rsquo;s own JSX-based UI library. It is bundled with
+          <a href="https://vite.dev" target="_blank" rel="noopener noreferrer">
+            Vite
+          </a>
           and includes:
         </p>
         <ul>
           <li>A basic layout with header, body, and routing</li>
-          <li>Login / logout using <code>@furystack/auth-jwt</code></li>
-          <li>Type-safe API calls via <code>@furystack/rest-client-fetch</code></li>
-          <li>Theming with <code>@furystack/shades-common-components</code></li>
+          <li>
+            Login / logout using <code>@furystack/auth-jwt</code>
+          </li>
+          <li>
+            Type-safe API calls via <code>@furystack/rest-client-fetch</code>
+          </li>
+          <li>
+            Theming with <code>@furystack/shades-common-components</code>
+          </li>
         </ul>
 
         <hr />
@@ -177,13 +202,17 @@ setupRestApi(injector).catch((err) =&gt; &#123;
           </li>
           <li>
             <strong>Unit tests:</strong>
-            <a href="https://vitest.dev" target="_blank" rel="noopener noreferrer">Vitest</a> &mdash;
-            run with <code>yarn test</code>
+            <a href="https://vitest.dev" target="_blank" rel="noopener noreferrer">
+              Vitest
+            </a>{' '}
+            &mdash; run with <code>yarn test</code>
           </li>
           <li>
             <strong>E2E tests:</strong>
-            <a href="https://playwright.dev" target="_blank" rel="noopener noreferrer">Playwright</a
-            > &mdash; run with <code>yarn test:e2e</code>
+            <a href="https://playwright.dev" target="_blank" rel="noopener noreferrer">
+              Playwright
+            </a>{' '}
+            &mdash; run with <code>yarn test:e2e</code>
           </li>
           <li>
             <strong>Seed data:</strong>

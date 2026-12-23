@@ -13,53 +13,55 @@ const { isHome = false } = Astro.props;
 
 <nav class="site-nav" aria-label="Main navigation">
   <div class="site-nav-left">
-    {
-      !isHome && (
-        <a class="site-nav-logo" href="/">
-          <FuryStackLogo size={24} />
-          <span>FuryStack</span>
-        </a>
-      )
-    }
+    {!isHome && (
+      <a class="site-nav-logo" href="/">
+        <FuryStackLogo size={24} />
+        <span>FuryStack</span>
+      </a>
+    )}
     <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
     </button>
     <ul class="nav" role="menu">
-      <li role="menuitem"><a href="/">Home</a></li>
-      <li role="menuitem"><a href="/getting-started/">Getting Started</a></li>
-      <li role="menuitem"><a href="/packages/">Packages</a></li>
-      <li role="menuitem"><a href="/about/">About</a></li>
+      <li role="menuitem">
+        <a href="/">Home</a>
+      </li>
+      <li role="menuitem">
+        <a href="/getting-started/">Getting Started</a>
+      </li>
+      <li role="menuitem">
+        <a href="/packages/">Packages</a>
+      </li>
+      <li role="menuitem">
+        <a href="/about/">About</a>
+      </li>
     </ul>
   </div>
   <div class="site-nav-right">
-    {
-      SOCIAL.github && (
-        <a
-          class="social-link"
-          href={SOCIAL.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-        >
-          <GitHubIcon />
-        </a>
-      )
-    }
-    {
-      SOCIAL.x && (
-        <a
-          class="social-link"
-          href={SOCIAL.x}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="X (Twitter)"
-        >
-          <XIcon />
-        </a>
-      )
-    }
+    {SOCIAL.github && (
+      <a
+        class="social-link"
+        href={SOCIAL.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+      >
+        <GitHubIcon />
+      </a>
+    )}
+    {SOCIAL.x && (
+      <a
+        class="social-link"
+        href={SOCIAL.x}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="X (Twitter)"
+      >
+        <XIcon />
+      </a>
+    )}
   </div>
 </nav>
 

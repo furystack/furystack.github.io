@@ -43,38 +43,36 @@ const packages = [
       <h1>Packages</h1>
       <p class="page-subtitle">All FuryStack packages published on npm.</p>
       <div class="packages-list">
-        {
-          packages.map(pkg => {
-            const shortName = pkg.split('/')[1];
-            const hasPosts = usedTags.has(shortName.toLowerCase());
-            return (
-              <div class="pkg-row">
-                <div class="pkg-name">
-                  <a
-                    href={`https://www.npmjs.com/package/${pkg}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {pkg}
-                  </a>
-                </div>
-                {hasPosts && (
-                  <a class="pkg-posts-link" href={`/tags/${shortName}/`}>
-                    Posts &rarr;
-                  </a>
-                )}
-                <div class="pkg-badge">
-                  <img
-                    src={`https://img.shields.io/npm/v/${pkg}.svg?maxAge=3600`}
-                    alt={`${pkg} version`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+        {packages.map(pkg => {
+          const shortName = pkg.split('/')[1];
+          const hasPosts = usedTags.has(shortName.toLowerCase());
+          return (
+            <div class="pkg-row">
+              <div class="pkg-name">
+                <a
+                  href={`https://www.npmjs.com/package/${pkg}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {pkg}
+                </a>
               </div>
-            );
-          })
-        }
+              {hasPosts && (
+                <a class="pkg-posts-link" href={`/tags/${shortName}/`}>
+                  Posts &rarr;
+                </a>
+              )}
+              <div class="pkg-badge">
+                <img
+                  src={`https://img.shields.io/npm/v/${pkg}.svg?maxAge=3600`}
+                  alt={`${pkg} version`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   </main>

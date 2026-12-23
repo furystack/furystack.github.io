@@ -14,21 +14,21 @@ const recentPosts = allPosts
     <div class="error-inner">
       <h1>404</h1>
       <p>This page could not be found.</p>
-      <a href="/" class="back-link">Back to home &rarr;</a>
+      <a href="/" class="back-link">
+        Back to home &rarr;
+      </a>
     </div>
 
-    {
-      recentPosts.length > 0 && (
-        <div class="recent-posts inner">
-          <h2>Recent posts</h2>
-          <div class="posts-grid">
-            {recentPosts.map(post => (
-              <PostCard post={post} />
-            ))}
-          </div>
+    {recentPosts.length > 0 && (
+      <div class="recent-posts inner">
+        <h2>Recent posts</h2>
+        <div class="posts-grid">
+          {recentPosts.map(post => (
+            <PostCard post={post} />
+          ))}
         </div>
-      )
-    }
+      </div>
+    )}
   </main>
 </BaseLayout>
 

@@ -23,26 +23,24 @@ import FuryStackLogo from './icons/FuryStackLogo.astro';
         </div>
         <div class="footer-nav-group">
           <h4>Connect</h4>
-          {
-            SOCIAL.github && (
-              <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a>
-            )
-          }
-          {
-            SOCIAL.x && (
-              <a href={SOCIAL.x} target="_blank" rel="noopener noreferrer">
-                X (Twitter)
-              </a>
-            )
-          }
+          {SOCIAL.github && (
+            <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          )}
+          {SOCIAL.x && (
+            <a href={SOCIAL.x} target="_blank" rel="noopener noreferrer">
+              X (Twitter)
+            </a>
+          )}
           <a href="/rss.xml">RSS Feed</a>
         </div>
       </nav>
     </div>
     <div class="footer-bottom">
-      <span>&copy; {new Date().getFullYear()} {SITE_TITLE}</span>
+      <span>
+        &copy; {new Date().getFullYear()} {SITE_TITLE}
+      </span>
     </div>
   </div>
 </footer>

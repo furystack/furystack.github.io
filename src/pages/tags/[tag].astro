@@ -41,10 +41,8 @@ const description = tagData?.description ?? '';
     <div class="tag-header-inner">
       <h1>{tag}</h1>
       <p>
-        {
-          tagData?.description ||
-            `A collection of ${totalCount} ${totalCount === 1 ? 'post' : 'posts'}`
-        }
+        {tagData?.description ||
+          `A collection of ${totalCount} ${totalCount === 1 ? 'post' : 'posts'}`}
       </p>
     </div>
   </header>
@@ -52,7 +50,9 @@ const description = tagData?.description ?? '';
   <main id="main-content" class="tag-main">
     <div class="inner">
       <div class="posts-grid">
-        {posts.map((post, i) => <PostCard post={post} eager={i === 0} />)}
+        {posts.map((post, i) => (
+          <PostCard post={post} eager={i === 0} />
+        ))}
       </div>
     </div>
   </main>

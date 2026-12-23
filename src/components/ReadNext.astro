@@ -32,20 +32,18 @@ for (const post of [prevPost, nextPost]) {
 }
 ---
 
-{
-  cards.length > 0 && (
-    <aside class="read-next">
-      <div class="read-next-inner">
-        <h3 class="read-next-heading">Read Next</h3>
-        <div class="read-next-feed">
-          {cards.map(post => (
-            <PostCard post={post} />
-          ))}
-        </div>
+{cards.length > 0 && (
+  <aside class="read-next">
+    <div class="read-next-inner">
+      <h3 class="read-next-heading">Read Next</h3>
+      <div class="read-next-feed">
+        {cards.map(post => (
+          <PostCard post={post} />
+        ))}
       </div>
-    </aside>
-  )
-}
+    </div>
+  </aside>
+)}
 
 <style>
   .read-next {
