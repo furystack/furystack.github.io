@@ -22,41 +22,31 @@ const readingTime = `${Math.max(1, Math.ceil(words / 265))} min read`;
 ---
 
 <article class:list={['post-card', { 'no-image': !image, 'post-card-large': large }]}>
-  {
-    image && (
-      <div class="post-card-image">
-        <Image
-          src={image}
-          alt={title}
-          width={720}
-          height={400}
-          loading={eager ? 'eager' : 'lazy'}
-        />
-      </div>
-    )
-  }
+  {image && (
+    <div class="post-card-image">
+      <Image src={image} alt={title} width={720} height={400} loading={eager ? 'eager' : 'lazy'} />
+    </div>
+  )}
   <div class="post-card-body">
-    {
-      primaryTag && (
-        <span class="post-card-tag">
-          <a href={`/tags/${primaryTag.toLowerCase().replace(/\s+/g, '-')}/`}>{primaryTag}</a>
-        </span>
-      )
-    }
+    {primaryTag && (
+      <span class="post-card-tag">
+        <a href={`/tags/${primaryTag.toLowerCase().replace(/\s+/g, '-')}/`}>{primaryTag}</a>
+      </span>
+    )}
     <h2 class="post-card-title">
-      <a href={slug} class="post-card-link">{title}</a>
+      <a href={slug} class="post-card-link">
+        {title}
+      </a>
     </h2>
     {excerpt && <p class="post-card-excerpt">{excerpt}</p>}
     <footer class="post-card-meta">
       <span class="post-card-authors">
-        {
-          author.map((authorId, i) => (
-            <>
-              <a href={`/author/${authorId.toLowerCase()}/`}>{authorId}</a>
-              {i < author.length - 1 && ', '}
-            </>
-          ))
-        }
+        {author.map((authorId, i) => (
+          <>
+            <a href={`/author/${authorId.toLowerCase()}/`}>{authorId}</a>
+            {i < author.length - 1 && ', '}
+          </>
+        ))}
       </span>
       <time datetime={datetime}>{displayDatetime}</time>
       <span class="post-card-reading-time">{readingTime}</span>

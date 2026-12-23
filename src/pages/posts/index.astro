@@ -15,14 +15,18 @@ const description = `Browse all ${posts.length} posts on ${SITE_TITLE}`;
   <header class="posts-header">
     <div class="posts-header-inner">
       <h1>All Posts</h1>
-      <p>A collection of {posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>
+      <p>
+        A collection of {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+      </p>
     </div>
   </header>
 
   <main id="main-content" class="posts-main">
     <div class="inner">
       <div class="posts-grid">
-        {posts.map((post, i) => <PostCard post={post} eager={i === 0} />)}
+        {posts.map((post, i) => (
+          <PostCard post={post} eager={i === 0} />
+        ))}
       </div>
     </div>
   </main>

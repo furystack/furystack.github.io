@@ -21,11 +21,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <nav class="toc">
           <h4>On this page</h4>
           <ol>
-            <li><a href="#workspace-setup">Workspace setup</a></li>
-            <li><a href="#common">Common &mdash; shared models &amp; API</a></li>
-            <li><a href="#service">Service &mdash; the backend</a></li>
-            <li><a href="#frontend">Frontend &mdash; Shades UI</a></li>
-            <li><a href="#build-and-run">Build and run</a></li>
+            <li>
+              <a href="#workspace-setup">Workspace setup</a>
+            </li>
+            <li>
+              <a href="#common">Common &mdash; shared models &amp; API</a>
+            </li>
+            <li>
+              <a href="#service">Service &mdash; the backend</a>
+            </li>
+            <li>
+              <a href="#frontend">Frontend &mdash; Shades UI</a>
+            </li>
+            <li>
+              <a href="#build-and-run">Build and run</a>
+            </li>
           </ol>
         </nav>
 
@@ -43,8 +53,8 @@ yarn init -p
 mkdir common service frontend</code></pre>
 
         <p>
-          Edit the root <code>package.json</code> to configure workspaces, ESM, and a few convenience
-          scripts:
+          Edit the root <code>package.json</code> to configure workspaces, ESM, and a few
+          convenience scripts:
         </p>
 
         <pre><code>&#123;
@@ -97,9 +107,9 @@ mkdir common service frontend</code></pre>
         <!-- ───────── 2. Common ───────── -->
         <h2 id="common">2. Common &mdash; shared models &amp; API</h2>
         <p>
-          The <code>common</code> workspace holds models and the REST API type definition. Both <code
-            >service</code
-          > and <code>frontend</code> depend on it, so API changes are instantly visible on both sides.
+          The <code>common</code> workspace holds models and the REST API type definition. Both{' '}
+          <code>service</code> and <code>frontend</code> depend on it, so API changes are instantly
+          visible on both sides.
         </p>
 
         <h3>common/package.json</h3>
@@ -223,8 +233,8 @@ export const TodoDataSet = defineDataSet(&#123;
         <h3>service/src/index.ts</h3>
         <p>
           Wire everything together in a root injector and start the REST server. The endpoint
-          generators take the <code>DataSetToken</code> directly &mdash; no need to repeat the model and
-          primary key.
+          generators take the <code>DataSetToken</code> directly &mdash; no need to repeat the model
+          and primary key.
         </p>
         <pre><code>import &#123; createInjector &#125; from '@furystack/inject'
 import &#123; useLogging, VerboseConsoleLogger &#125; from '@furystack/logging'
@@ -267,9 +277,9 @@ await useRestService&lt;MyApi&gt;(&#123;
 console.log('Service listening on http://localhost:3000')</code></pre>
 
         <p>
-          Each request gets its own scoped injector. Resolving <code>TodoDataSet</code> inside a handler
-          walks back to the root, where the dataset's singleton instance lives, while any per-request
-          services (like <code>HttpUserContext</code>) stay isolated to that request.
+          Each request gets its own scoped injector. Resolving <code>TodoDataSet</code> inside a
+          handler walks back to the root, where the dataset's singleton instance lives, while any
+          per-request services (like <code>HttpUserContext</code>) stay isolated to that request.
         </p>
 
         <hr />
@@ -281,9 +291,15 @@ console.log('Service listening on http://localhost:3000')</code></pre>
           <a
             href="https://github.com/furystack/furystack/tree/develop/packages/shades"
             target="_blank"
-            rel="noopener noreferrer">Shades</a
-          >, FuryStack&rsquo;s JSX-based UI library, bundled with
-          <a href="https://vite.dev" target="_blank" rel="noopener noreferrer">Vite</a>.
+            rel="noopener noreferrer"
+          >
+            Shades
+          </a>
+          , FuryStack&rsquo;s JSX-based UI library, bundled with
+          <a href="https://vite.dev" target="_blank" rel="noopener noreferrer">
+            Vite
+          </a>
+          .
         </p>
 
         <h3>frontend/package.json</h3>
@@ -358,9 +374,8 @@ initializeShadeRoot(&#123;
 
         <h3>frontend/src/components/todo-app.tsx</h3>
         <p>
-          A Shade component using <code>useObservable</code> for reactive state and <code
-            >@furystack/rest-client-fetch</code
-          > for type-safe API calls:
+          A Shade component using <code>useObservable</code> for reactive state and{' '}
+          <code>@furystack/rest-client-fetch</code> for type-safe API calls:
         </p>
         <pre><code>import &#123; createComponent, Shade &#125; from '@furystack/shades'
 import &#123; createClient &#125; from '@furystack/rest-client-fetch'
@@ -436,11 +451,12 @@ yarn start:service
 yarn start:frontend</code></pre>
 
         <p>
-          Open <a href="http://localhost:8080/" target="_blank" rel="noopener noreferrer"
-            >http://localhost:8080/</a
-          >
-          &mdash; you should see the todo app. Adding items calls the service API, which stores them in
-          memory via <code>InMemoryStore</code>.
+          Open{' '}
+          <a href="http://localhost:8080/" target="_blank" rel="noopener noreferrer">
+            http://localhost:8080/
+          </a>
+          &mdash; you should see the todo app. Adding items calls the service API, which stores them
+          in memory via <code>InMemoryStore</code>.
         </p>
 
         <hr />
@@ -451,27 +467,24 @@ yarn start:frontend</code></pre>
           <li>
             Swap the <code>InMemoryStore</code> factory for <code>defineFileSystemStore</code>,
             <code>defineMongoDbStore</code>, <code>defineRedisStore</code>, or
-            <code>defineSequelizeStore</code> to persist data &mdash; see <a
-              href="/getting-started/data-stores/">Data Stores</a
-            >
+            <code>defineSequelizeStore</code> to persist data &mdash; see{' '}
+            <a href="/getting-started/data-stores/">Data Stores</a>
           </li>
           <li>
-            Add authentication with <code>@furystack/auth-jwt</code> and <code
-              >@furystack/security</code
-            >
+            Add authentication with <code>@furystack/auth-jwt</code> and{' '}
+            <code>@furystack/security</code>
           </li>
           <li>
-            Layer authorization, modifiers, and change events on your dataset &mdash; see <a
-              href="/getting-started/repository/">Repository</a
-            >
+            Layer authorization, modifiers, and change events on your dataset &mdash; see{' '}
+            <a href="/getting-started/repository/">Repository</a>
           </li>
           <li>
-            Add runtime validation to your endpoints &mdash; see <a
-              href="/getting-started/data-validation/">Data Validation</a
-            >
+            Add runtime validation to your endpoints &mdash; see{' '}
+            <a href="/getting-started/data-validation/">Data Validation</a>
           </li>
           <li>
-            Explore the <a href="/getting-started/">Getting Started hub</a> for the full set of guides
+            Explore the <a href="/getting-started/">Getting Started hub</a> for the full set of
+            guides
           </li>
         </ul>
       </div>

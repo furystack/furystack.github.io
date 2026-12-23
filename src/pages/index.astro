@@ -34,7 +34,9 @@ const ogImage = `${SITE_URL}/images/blog-cover.png`;
       </div>
       <h1 class="hero-description">{SITE_DESCRIPTION}</h1>
       <div class="hero-actions">
-        <a href="/getting-started/" class="btn btn-primary">Get Started</a>
+        <a href="/getting-started/" class="btn btn-primary">
+          Get Started
+        </a>
         <a href={SOCIAL.github} class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
           <GitHubIcon />
           <span style="margin-left: 6px;">GitHub</span>
@@ -54,14 +56,12 @@ const ogImage = `${SITE_URL}/images/blog-cover.png`;
 
   <main id="main-content" class="main-content">
     <div class="inner">
-      {
-        featured && (
-          <section class="featured-section reveal">
-            <span class="section-label">Latest</span>
-            <PostCard post={featured} large eager />
-          </section>
-        )
-      }
+      {featured && (
+        <section class="featured-section reveal">
+          <span class="section-label">Latest</span>
+          <PostCard post={featured} large eager />
+        </section>
+      )}
     </div>
   </main>
 
@@ -80,9 +80,10 @@ const ogImage = `${SITE_URL}/images/blog-cover.png`;
               stroke-width="1.5"
               stroke-linecap="round"
               stroke-linejoin="round"
-              ><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"
-              ></line></svg
             >
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
           </div>
           <h3>Type-Safe End-to-End</h3>
           <p>
@@ -102,13 +103,12 @@ const ogImage = `${SITE_URL}/images/blog-cover.png`;
               stroke-width="1.5"
               stroke-linecap="round"
               stroke-linejoin="round"
-              ><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"
-              ></rect><rect x="14" y="14" width="7" height="7"></rect><rect
-                x="3"
-                y="14"
-                width="7"
-                height="7"></rect></svg
             >
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
           </div>
           <h3>Modular by Design</h3>
           <p>
@@ -128,9 +128,10 @@ const ogImage = `${SITE_URL}/images/blog-cover.png`;
               stroke-width="1.5"
               stroke-linecap="round"
               stroke-linejoin="round"
-              ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline
-                points="22 4 12 14.01 9 11.01"></polyline></svg
             >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
           </div>
           <h3>Batteries Included</h3>
           <p>
@@ -149,12 +150,11 @@ const ogImage = `${SITE_URL}/images/blog-cover.png`;
               stroke-width="1.5"
               stroke-linecap="round"
               stroke-linejoin="round"
-              ><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line
-                x1="8"
-                y1="21"
-                x2="16"
-                y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg
             >
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
           </div>
           <h3>Frontend Ready</h3>
           <p>
@@ -168,27 +168,25 @@ const ogImage = `${SITE_URL}/images/blog-cover.png`;
 
   <section class="posts-content">
     <div class="inner">
-      {
-        displayedPosts.length > 0 && (
-          <section class="posts-section">
-            <span class="section-label">All Posts</span>
-            <div class="posts-grid">
-              {displayedPosts.map((post, i) => (
-                <div class="reveal" style={`transition-delay: ${i * 0.08}s;`}>
-                  <PostCard post={post} eager={i < 3} />
-                </div>
-              ))}
-            </div>
-            {rest.length > 6 && (
-              <div class="view-all-wrapper">
-                <a href="/posts/" class="btn btn-outline">
-                  View all posts
-                </a>
+      {displayedPosts.length > 0 && (
+        <section class="posts-section">
+          <span class="section-label">All Posts</span>
+          <div class="posts-grid">
+            {displayedPosts.map((post, i) => (
+              <div class="reveal" style={`transition-delay: ${i * 0.08}s;`}>
+                <PostCard post={post} eager={i < 3} />
               </div>
-            )}
-          </section>
-        )
-      }
+            ))}
+          </div>
+          {rest.length > 6 && (
+            <div class="view-all-wrapper">
+              <a href="/posts/" class="btn btn-outline">
+                View all posts
+              </a>
+            </div>
+          )}
+        </section>
+      )}
     </div>
   </section>
 </BaseLayout>

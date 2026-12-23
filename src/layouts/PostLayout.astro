@@ -29,33 +29,27 @@ const primaryTag = tags?.[0];
   <main id="main-content" class="post-main">
     <article class="post-article">
       <header class="post-header">
-        {
-          primaryTag && (
-            <a class="post-tag" href={`/tags/${primaryTag.toLowerCase().replace(/\s+/g, '-')}/`}>
-              {primaryTag}
-            </a>
-          )
-        }
+        {primaryTag && (
+          <a class="post-tag" href={`/tags/${primaryTag.toLowerCase().replace(/\s+/g, '-')}/`}>
+            {primaryTag}
+          </a>
+        )}
         <h1 class="post-title">{title}</h1>
         {excerpt && <p class="post-excerpt">{excerpt}</p>}
         <div class="post-byline">
-          {
-            authorData.map(a => (
-              <a class="byline-avatar" href={`/author/${a.id.toLowerCase()}/`}>
-                <img src={a.avatar} alt={a.id} width="36" height="36" loading="eager" />
-              </a>
-            ))
-          }
+          {authorData.map(a => (
+            <a class="byline-avatar" href={`/author/${a.id.toLowerCase()}/`}>
+              <img src={a.avatar} alt={a.id} width="36" height="36" loading="eager" />
+            </a>
+          ))}
           <div class="byline-text">
             <span class="byline-authors">
-              {
-                author.map((authorId, i) => (
-                  <>
-                    <a href={`/author/${authorId.toLowerCase()}/`}>{authorId}</a>
-                    {i < author.length - 1 && ', '}
-                  </>
-                ))
-              }
+              {author.map((authorId, i) => (
+                <>
+                  <a href={`/author/${authorId.toLowerCase()}/`}>{authorId}</a>
+                  {i < author.length - 1 && ', '}
+                </>
+              ))}
             </span>
             <span class="byline-meta">
               <time datetime={datetime}>{displayDatetime}</time>
@@ -66,38 +60,27 @@ const primaryTag = tags?.[0];
         </div>
       </header>
 
-      {
-        image && (
-          <figure class="post-image">
-            <Image
-              src={image}
-              alt={title}
-              width={1920}
-              height={1080}
-              format="jpg"
-              loading="eager"
-            />
-          </figure>
-        )
-      }
+      {image && (
+        <figure class="post-image">
+          <Image src={image} alt={title} width={1920} height={1080} format="jpg" loading="eager" />
+        </figure>
+      )}
 
-      {
-        deprecated && (
-          <aside class="post-deprecated" role="note" aria-label="Deprecated post">
-            <p>
-              <strong>Deprecated.</strong> This guide describes a previous version of the API.
-              {supersededBy ? (
-                <>
-                  {' '}
-                  See <a href={supersededBy}>the current guide</a> for the latest version.
-                </>
-              ) : (
-                <> The post is preserved for historical reference.</>
-              )}
-            </p>
-          </aside>
-        )
-      }
+      {deprecated && (
+        <aside class="post-deprecated" role="note" aria-label="Deprecated post">
+          <p>
+            <strong>Deprecated.</strong> This guide describes a previous version of the API.
+            {supersededBy ? (
+              <>
+                {' '}
+                See <a href={supersededBy}>the current guide</a> for the latest version.
+              </>
+            ) : (
+              <> The post is preserved for historical reference.</>
+            )}
+          </p>
+        </aside>
+      )}
 
       <section class="post-content">
         <slot />
